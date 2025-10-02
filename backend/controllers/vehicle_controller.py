@@ -4,7 +4,7 @@ from motor.motor_asyncio import AsyncIOMotorDatabase
 
 from models.user import User, UserRole
 from models.vehicle import VehicleCreate, VehicleUpdate, VehicleResponse, Vehicle, VehicleType, VehicleStatus
-from controllers.auth_controller import get_current_user, require_roles
+from security.dependencies import get_current_user, require_roles
 from repositories.vehicle_repository import VehicleRepository
 from repositories.user_repository import UserRepository
 
