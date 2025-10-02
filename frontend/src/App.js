@@ -33,6 +33,18 @@ const AuthenticatedLayout = ({ children }) => {
   );
 };
 
+// Dashboard Router Component
+const DashboardRouter = () => {
+  const { user } = useAuth();
+  
+  // Route to different main dashboards based on user role
+  if (user?.role === 'owner') {
+    return <TalentSearchDashboard />;
+  }
+  
+  return <Dashboard />;
+}; 
+
 // Main App Routes
 const AppRoutes = () => {
   const { isAuthenticated, loading } = useAuth();
