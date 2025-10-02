@@ -3,7 +3,7 @@ from typing import List, Optional
 from motor.motor_asyncio import AsyncIOMotorDatabase
 
 from models.user import User, UserUpdate, UserResponse, UserRole, UserStatus
-from controllers.auth_controller import get_current_user, require_roles
+from security.dependencies import get_current_user, require_roles
 from repositories.user_repository import UserRepository
 
 router = APIRouter(prefix="/users", tags=["Users"])
