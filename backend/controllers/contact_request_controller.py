@@ -7,7 +7,7 @@ from models.contact_request import (
     ContactRequestCreate, ContactRequestResponse as ContactResponse, 
     ContactRequestDetail, ContactRequest, RequestStatus
 )
-from controllers.auth_controller import get_current_user, require_roles
+from security.dependencies import get_current_user, require_roles
 from repositories.contact_request_repository import ContactRequestRepository
 from repositories.user_repository import UserRepository
 from services.notification_service import NotificationService
