@@ -63,7 +63,7 @@ const UserManagement = () => {
 
     try {
       setLoading(true);
-      const response = await usersAPI.searchUsers(searchTerm, roleFilter);
+      const response = await usersAPI.searchUsers(searchTerm, roleFilter === 'all' ? null : roleFilter);
       setUsers(response.data);
       setError('');
     } catch (error) {
