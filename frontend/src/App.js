@@ -17,6 +17,12 @@ import Dashboard from "./components/Dashboard/Dashboard";
 // Admin Components
 import UserManagement from "./components/Admin/UserManagement";
 
+// Talent Components
+import TalentSearchDashboard from "./components/Talent/TalentSearchDashboard";
+
+// Shop Components
+import ShopManagement from "./components/Shop/ShopManagement";
+
 // Layout wrapper for authenticated pages
 const AuthenticatedLayout = ({ children }) => {
   return (
