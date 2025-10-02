@@ -49,7 +49,7 @@ export const authAPI = {
 
 // Users API
 export const usersAPI = {
-  getUsers: (params) => api.get('/users', { params }),
+  getUsers: (params) => api.get('/users/', { params }),
   getUserById: (id) => api.get(`/users/${id}`),
   updateUser: (id, data) => api.put(`/users/${id}`, data),
   updateUserStatus: (id, status) => api.put(`/users/${id}/status`, null, { params: { new_status: status } }),
