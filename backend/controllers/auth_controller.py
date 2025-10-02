@@ -79,8 +79,7 @@ async def get_current_user_info(current_user: User = Depends(get_current_user)):
 @router.post("/change-password")
 async def change_password(
     password_data: ChangePassword, 
-    current_user: User = Depends(get_current_user),
-    db: AsyncIOMotorDatabase = None
+    current_user: User = Depends(get_current_user)
 ):
     """Change user password"""
     user_repo = UserRepository(_database)
