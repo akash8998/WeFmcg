@@ -196,8 +196,8 @@ const UserManagement = () => {
               variant="outline" 
               onClick={() => {
                 setSearchTerm('');
-                setRoleFilter('');
-                setStatusFilter('');
+                setRoleFilter('all');
+                setStatusFilter('all');
                 loadUsers();
               }}
             >
