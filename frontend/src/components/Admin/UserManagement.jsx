@@ -41,8 +41,8 @@ const UserManagement = () => {
     try {
       setLoading(true);
       const params = {};
-      if (roleFilter) params.role = roleFilter;
-      if (statusFilter) params.status = statusFilter;
+      if (roleFilter && roleFilter !== 'all') params.role = roleFilter;
+      if (statusFilter && statusFilter !== 'all') params.status = statusFilter;
       
       const response = await usersAPI.getUsers(params);
       setUsers(response.data);
