@@ -3,7 +3,7 @@ from typing import Dict, Any
 from motor.motor_asyncio import AsyncIOMotorDatabase
 
 from models.user import User, UserRole
-from controllers.auth_controller import get_current_user
+from security.dependencies import get_current_user
 from repositories.user_repository import UserRepository
 from repositories.shop_repository import ShopRepository
 from repositories.vehicle_repository import VehicleRepository
