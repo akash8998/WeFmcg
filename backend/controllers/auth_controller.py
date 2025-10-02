@@ -51,7 +51,7 @@ async def register(user_data: UserCreate):
     return UserResponse(**created_user.dict())
 
 @router.post("/login", response_model=LoginResponse)
-async def login(user_credentials: UserLogin, db: AsyncIOMotorDatabase = None):
+async def login(user_credentials: UserLogin):
     """Login user and return JWT token"""
     user_repo = UserRepository(_database)
     
