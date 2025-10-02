@@ -74,7 +74,14 @@ const AppRoutes = () => {
         element={
           <ProtectedRoute>
             <AuthenticatedLayout>
-              <Dashboard />
+              {/* Route to different dashboards based on user role */}
+              {(() => {
+                const { user } = useAuth();
+                if (user?.role === 'owner') {
+                  return <TalentSearchDashboard />;
+                }
+                return <Dashboard />;
+              })()}
             </AuthenticatedLayout>
           </ProtectedRoute>
         }
