@@ -25,11 +25,11 @@ const LoginFormRedesigned = () => {
     setLoading(true);
 
     try {
-      const success = await login(credentials.username, credentials.password);
-      if (success) {
+      const result = await login(credentials);
+      if (result.success) {
         navigate('/dashboard');
       } else {
-        setError('Invalid username or password');
+        setError(result.error || 'Invalid username or password');
       }
     } catch (error) {
       console.error('Login error:', error);
