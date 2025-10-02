@@ -14,8 +14,7 @@ async def get_users(
     status: Optional[UserStatus] = Query(None),
     skip: int = Query(0, ge=0),
     limit: int = Query(100, ge=1, le=1000),
-    current_user: User = Depends(require_roles([UserRole.ADMIN])),
-    db: AsyncIOMotorDatabase = None
+    current_user: User = Depends(require_roles([UserRole.ADMIN]))
 ):
     """Get all users (Admin only)"""
     user_repo = UserRepository(db)
