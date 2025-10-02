@@ -37,8 +37,9 @@ async def lifespan(app: FastAPI):
     client = AsyncIOMotorClient(mongo_url)
     database = client[db_name]
     
-    # Set database in auth controller
-    set_database(database)
+    # Set database in all controllers
+    set_auth_db(database)
+    set_user_db(database)
     
     # Test connection
     try:
