@@ -50,8 +50,7 @@ async def search_users(
 @router.get("/{user_id}", response_model=UserResponse)
 async def get_user(
     user_id: str,
-    current_user: User = Depends(get_current_user),
-    db: AsyncIOMotorDatabase = None
+    current_user: User = Depends(get_current_user)
 ):
     """Get user by ID"""
     user_repo = UserRepository(_database)
