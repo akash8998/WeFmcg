@@ -4,7 +4,7 @@ from motor.motor_asyncio import AsyncIOMotorDatabase
 
 from models.user import User, UserRole
 from models.shop import ShopCreate, ShopUpdate, ShopResponse, Shop, ShopCategory, ShopStatus
-from controllers.auth_controller import get_current_user, require_roles
+from security.dependencies import get_current_user, require_roles
 from repositories.shop_repository import ShopRepository
 from repositories.user_repository import UserRepository
 
