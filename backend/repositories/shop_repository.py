@@ -56,6 +56,7 @@ class ShopRepository(BaseRepository):
     
     async def update_feedback_stats(self, shop_id: str, negative_count: int, total_count: int, avg_rating: float) -> bool:
         """Update shop feedback statistics"""
+        from datetime import datetime
         updates = {
             "negative_feedback_count": negative_count,
             "total_feedback_count": total_count,
