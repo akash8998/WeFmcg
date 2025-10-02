@@ -12,8 +12,8 @@ from datetime import datetime
 from contextlib import asynccontextmanager
 
 # Import all controllers
-from controllers.auth_controller import router as auth_router, set_database
-from controllers.user_controller import router as user_router
+from controllers.auth_controller import router as auth_router, set_database as set_auth_db
+from controllers.user_controller import router as user_router, set_database as set_user_db
 from controllers.shop_controller import router as shop_router
 from controllers.vehicle_controller import router as vehicle_router
 from controllers.feedback_controller import router as feedback_router
