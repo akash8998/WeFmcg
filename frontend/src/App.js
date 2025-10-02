@@ -14,6 +14,9 @@ import ProtectedRoute from "./components/Auth/ProtectedRoute";
 // Dashboard Components
 import Dashboard from "./components/Dashboard/Dashboard";
 
+// Admin Components
+import UserManagement from "./components/Admin/UserManagement";
+
 // Layout wrapper for authenticated pages
 const AuthenticatedLayout = ({ children }) => {
   return (
