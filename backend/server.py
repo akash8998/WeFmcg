@@ -41,6 +41,7 @@ async def lifespan(app: FastAPI):
     # Set database in all controllers
     set_auth_db(database)
     set_user_db(database)
+    set_dashboard_db(database)
     
     # Test connection
     try:
