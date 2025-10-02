@@ -121,15 +121,15 @@ async def get_status_checks():
     status_checks = await database.status_checks.find().to_list(1000)
     return [StatusCheck(**status_check) for status_check in status_checks]
 
-# Include all MVC routers
+# Include MVC routers (temporarily limited to working ones)
 api_router.include_router(auth_router)
 api_router.include_router(user_router)
-api_router.include_router(shop_router)
-api_router.include_router(vehicle_router)
-api_router.include_router(feedback_router)
-api_router.include_router(contact_request_router)
-api_router.include_router(notification_router)
-api_router.include_router(dashboard_router)
+# api_router.include_router(shop_router)
+# api_router.include_router(vehicle_router)
+# api_router.include_router(feedback_router)
+# api_router.include_router(contact_request_router)
+# api_router.include_router(notification_router)
+# api_router.include_router(dashboard_router)
 
 # Include the router in the main app
 app.include_router(api_router)
