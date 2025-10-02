@@ -136,8 +136,7 @@ async def get_dashboard_stats(
 
 @router.get("/recent-activity")
 async def get_recent_activity(
-    current_user: User = Depends(get_current_user),
-    db: AsyncIOMotorDatabase = None
+    current_user: User = Depends(get_current_user)
 ):
     """Get recent activity for the user"""
     
