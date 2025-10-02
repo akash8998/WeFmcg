@@ -23,13 +23,12 @@ import TalentSearchDashboard from "./components/Talent/TalentSearchDashboard";
 // Shop Components
 import ShopManagement from "./components/Shop/ShopManagement";
 
-// Layout wrapper for authenticated pages
+// Layout wrapper for authenticated pages (using new sidebar layout)
 const AuthenticatedLayout = ({ children }) => {
   return (
-    <div className="min-h-screen bg-gray-50">
-      <Navbar />
-      <main>{children}</main>
-    </div>
+    <DashboardLayout>
+      {children}
+    </DashboardLayout>
   );
 };
 
