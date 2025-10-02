@@ -109,10 +109,7 @@ const AppRoutes = () => {
         element={
           <ProtectedRoute roles={['admin', 'owner', 'shop']}>
             <AuthenticatedLayout>
-              <div className="container mx-auto p-6">
-                <h1 className="text-2xl font-bold mb-4">Shop Management</h1>
-                <p className="text-gray-600">Shop management interface coming soon...</p>
-              </div>
+              <ShopManagement />
             </AuthenticatedLayout>
           </ProtectedRoute>
         }
