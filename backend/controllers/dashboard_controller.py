@@ -140,9 +140,8 @@ async def get_recent_activity(
 ):
     """Get recent activity for the user"""
     
-    feedback_repo = FeedbackRepository(db)
-    contact_repo = ContactRequestRepository(db)
-    notification_repo = NotificationRepository(db)
+    # For now return basic activity until other repositories are available
+    return {"activity": []}
     
     activity = []
     
