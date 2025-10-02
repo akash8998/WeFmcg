@@ -12,13 +12,20 @@ from motor.motor_asyncio import AsyncIOMotorDatabase
 router = APIRouter(prefix="/auth", tags=["Authentication"])
 security = HTTPBearer()
 
+# This will be set from server.py
+_database = None
+
+def set_database(db):
+    global _database
+    _database = db
+
 # Dependency to get current user
-async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(security), db: AsyncIOMotorDatabase = None) -> User:
+async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(security)) -> User:
     """Get current authenticated user"""
     token = credentials.credentials
     token_data = AuthService.verify_token(token)
     
-    user_repo = UserRepository(db)
+    user_repo = UserRepository(_database)
     user = await user_repo.find_by_id(token_data.user_id)
     
     if user is None:
