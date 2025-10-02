@@ -21,7 +21,7 @@ def set_database(db: AsyncIOMotorDatabase):
     set_sec_db(db)
 
 @router.post("/register", response_model=UserResponse, status_code=status.HTTP_201_CREATED)
-async def register(user_data: UserCreate, db: AsyncIOMotorDatabase = None):
+async def register(user_data: UserCreate):
     """Register a new user"""
     user_repo = UserRepository(_database)
     
