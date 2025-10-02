@@ -75,8 +75,7 @@ async def get_user(
 async def update_user(
     user_id: str,
     user_updates: UserUpdate,
-    current_user: User = Depends(get_current_user),
-    db: AsyncIOMotorDatabase = None
+    current_user: User = Depends(get_current_user)
 ):
     """Update user information"""
     user_repo = UserRepository(_database)
