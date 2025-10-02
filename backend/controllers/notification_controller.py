@@ -4,7 +4,7 @@ from motor.motor_asyncio import AsyncIOMotorDatabase
 
 from models.user import User, UserRole
 from models.notification import NotificationResponse, NotificationUpdate, NotificationStatus, NotificationType
-from controllers.auth_controller import get_current_user, require_roles
+from security.dependencies import get_current_user, require_roles
 from repositories.notification_repository import NotificationRepository
 
 router = APIRouter(prefix="/notifications", tags=["Notifications"])
