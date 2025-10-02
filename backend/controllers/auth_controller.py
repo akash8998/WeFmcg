@@ -83,17 +83,17 @@ async def change_password(
     db: AsyncIOMotorDatabase = None
 ):
     """Change user password"""
-    user_repo = UserRepository(db)
+    user_repo = UserRepository(_database)
     
     # Verify current password
-    if not AuthService.verify_password(password_data.current_password, current_user.password_hash):
+    if not JWTHandler.verify_password(password_data.current_password, current_user.password_hash):
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Current password is incorrect"
         )
     
     # Update password
-    new_hashed_password = AuthService.get_password_hash(password_data.new_password)
+    new_hashed_password = JWTHandler.get_password_hash(password_data.new_password)
     await user_repo.update_user(current_user.id, {"password_hash": new_hashed_password})
     
     return {"message": "Password changed successfully"}
