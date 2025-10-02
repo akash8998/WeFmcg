@@ -14,13 +14,13 @@ from contextlib import asynccontextmanager
 # Import all controllers
 from controllers.auth_controller import router as auth_router, set_database as set_auth_db
 from controllers.user_controller import router as user_router, set_database as set_user_db
+from controllers.dashboard_controller import router as dashboard_router, set_database as set_dashboard_db
 # Temporary disable other controllers while testing
 # from controllers.shop_controller import router as shop_router
 # from controllers.vehicle_controller import router as vehicle_router
 # from controllers.feedback_controller import router as feedback_router
 # from controllers.contact_request_controller import router as contact_request_router
 # from controllers.notification_controller import router as notification_router
-# from controllers.dashboard_controller import router as dashboard_router
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
