@@ -116,8 +116,7 @@ async def update_user(
 async def update_user_status(
     user_id: str,
     new_status: UserStatus,
-    current_user: User = Depends(require_roles([UserRole.ADMIN])),
-    db: AsyncIOMotorDatabase = None
+    current_user: User = Depends(require_roles([UserRole.ADMIN]))
 ):
     """Update user status (Admin only)"""
     user_repo = UserRepository(_database)
