@@ -24,7 +24,7 @@ async def get_users(
     current_user: User = Depends(require_roles([UserRole.ADMIN]))
 ):
     """Get all users (Admin only)"""
-    user_repo = UserRepository(db)
+    user_repo = UserRepository(_database)
     
     if role and status:
         users = await user_repo.find_by_role(role, status, limit)
@@ -44,7 +44,7 @@ async def search_users(
     db: AsyncIOMotorDatabase = None
 ):
     """Search users by name, username, or email"""
-    user_repo = UserRepository(db)
+    user_repo = UserRepository(_database)
     users = await user_repo.search_users(q, role, limit)
     return [UserResponse(**user.dict()) for user in users]
 
@@ -55,7 +55,7 @@ async def get_user(
     db: AsyncIOMotorDatabase = None
 ):
     """Get user by ID"""
-    user_repo = UserRepository(db)
+    user_repo = UserRepository(_database)
     
     # Users can view their own profile, admins can view any profile
     if current_user.id != user_id and current_user.role != UserRole.ADMIN:
@@ -81,7 +81,7 @@ async def update_user(
     db: AsyncIOMotorDatabase = None
 ):
     """Update user information"""
-    user_repo = UserRepository(db)
+    user_repo = UserRepository(_database)
     
     # Users can update their own profile, admins can update any profile
     if current_user.id != user_id and current_user.role != UserRole.ADMIN:
@@ -120,7 +120,7 @@ async def update_user_status(
     db: AsyncIOMotorDatabase = None
 ):
     """Update user status (Admin only)"""
-    user_repo = UserRepository(db)
+    user_repo = UserRepository(_database)
     
     user = await user_repo.find_by_id(user_id)
     if not user:
@@ -147,7 +147,7 @@ async def get_users_by_role(
     db: AsyncIOMotorDatabase = None
 ):
     """Get users by role"""
-    user_repo = UserRepository(db)
+    user_repo = UserRepository(_database)
     
     # Non-admin users can only see active users
     if current_user.role != UserRole.ADMIN:
