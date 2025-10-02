@@ -159,12 +159,12 @@ const UserManagement = () => {
               />
             </div>
             
-            <Select value={roleFilter} onValueChange={setRoleFilter}>
+            <Select value={roleFilter || undefined} onValueChange={setRoleFilter}>
               <SelectTrigger>
                 <SelectValue placeholder="Filter by role" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">All Roles</SelectItem>
+                <SelectItem value="all">All Roles</SelectItem>
                 <SelectItem value="admin">Admin</SelectItem>
                 <SelectItem value="owner">Owner</SelectItem>
                 <SelectItem value="company">Company</SelectItem>
