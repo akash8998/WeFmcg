@@ -67,7 +67,7 @@ const AppRoutes = () => {
         element={
           isAuthenticated() ? 
           <Navigate to="/dashboard" replace /> : 
-          <LoginForm />
+          <LoginFormRedesigned />
         } 
       />
       <Route 
