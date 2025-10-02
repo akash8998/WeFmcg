@@ -42,7 +42,7 @@ def require_roles(allowed_roles: List[UserRole]):
     return role_checker
 
 @router.post("/register", response_model=UserResponse, status_code=status.HTTP_201_CREATED)
-async def register(user_data: UserCreate, db: AsyncIOMotorDatabase):
+async def register(user_data: UserCreate, db: AsyncIOMotorDatabase = None):
     """Register a new user"""
     user_repo = UserRepository(db)
     
