@@ -4,7 +4,7 @@ from motor.motor_asyncio import AsyncIOMotorDatabase
 
 from models.user import User, UserRole
 from models.feedback import FeedbackCreate, FeedbackUpdate, FeedbackResponse, Feedback, FeedbackType, FeedbackStatus
-from controllers.auth_controller import get_current_user, require_roles
+from security.dependencies import get_current_user, require_roles
 from repositories.feedback_repository import FeedbackRepository
 from repositories.shop_repository import ShopRepository
 from repositories.user_repository import UserRepository
