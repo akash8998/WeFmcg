@@ -40,8 +40,7 @@ async def search_users(
     q: str = Query(..., min_length=2),
     role: Optional[UserRole] = Query(None),
     limit: int = Query(50, ge=1, le=100),
-    current_user: User = Depends(get_current_user),
-    db: AsyncIOMotorDatabase = None
+    current_user: User = Depends(get_current_user)
 ):
     """Search users by name, username, or email"""
     user_repo = UserRepository(_database)
