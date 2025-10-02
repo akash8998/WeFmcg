@@ -70,41 +70,8 @@ api_router = APIRouter(prefix="/api")
 async def get_database() -> AsyncIOMotorDatabase:
     return database
 
-# Helper function to inject database into route functions
-def inject_db_dependency(router_module):
-    """Inject database dependency into all routes of a router"""
-    for route in router_module.routes:
-        if hasattr(route, 'endpoint'):
-            original_endpoint = route.endpoint
-            
-            # Create wrapper function that injects database
-            async def create_wrapper_func(original_func):
-                async def wrapper(*args, **kwargs):
-                    # Check if db parameter exists in the function signature
-                    import inspect
-                    sig = inspect.signature(original_func)
-                    if 'db' in sig.parameters:
-                        kwargs['db'] = database
-                    return await original_func(*args, **kwargs)
-                
-                # Preserve metadata
-                wrapper.__name__ = original_func.__name__
-                wrapper.__doc__ = original_func.__doc__
-                wrapper.__annotations__ = getattr(original_func, '__annotations__', {})
-                return wrapper
-            
-            route.endpoint = await create_wrapper_func(original_endpoint)
-
-# Inject database dependency into all routers
-async def setup_routers():
-    inject_db_dependency(auth_router)
-    inject_db_dependency(user_router)
-    inject_db_dependency(shop_router)
-    inject_db_dependency(vehicle_router)
-    inject_db_dependency(feedback_router)
-    inject_db_dependency(contact_request_router)
-    inject_db_dependency(notification_router)
-    inject_db_dependency(dashboard_router)
+# Since the controllers are already designed to work with the dependency injection
+# and we set the database globally, we don't need complex route modification
 
 # Define Models for basic functionality
 class StatusCheck(BaseModel):
