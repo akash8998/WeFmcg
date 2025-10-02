@@ -23,7 +23,7 @@ def set_database(db: AsyncIOMotorDatabase):
 @router.post("/register", response_model=UserResponse, status_code=status.HTTP_201_CREATED)
 async def register(user_data: UserCreate, db: AsyncIOMotorDatabase = None):
     """Register a new user"""
-    user_repo = UserRepository(db)
+    user_repo = UserRepository(_database)
     
     # Check if username or email already exists
     existing_user = await user_repo.find_by_username(user_data.username)
@@ -41,7 +41,7 @@ async def register(user_data: UserCreate, db: AsyncIOMotorDatabase = None):
         )
     
     # Create new user
-    hashed_password = AuthService.get_password_hash(user_data.password)
+    hashed_password = JWTHandler.get_password_hash(user_data.password)
     user = User(
         **user_data.dict(exclude={"password"}),
         password_hash=hashed_password
@@ -53,11 +53,11 @@ async def register(user_data: UserCreate, db: AsyncIOMotorDatabase = None):
 @router.post("/login", response_model=LoginResponse)
 async def login(user_credentials: UserLogin, db: AsyncIOMotorDatabase = None):
     """Login user and return JWT token"""
-    user_repo = UserRepository(db)
+    user_repo = UserRepository(_database)
     
     # Find user by username
     user = await user_repo.find_by_username(user_credentials.username)
-    if not user or not AuthService.verify_password(user_credentials.password, user.password_hash):
+    if not user or not JWTHandler.verify_password(user_credentials.password, user.password_hash):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Incorrect username or password",
@@ -68,7 +68,7 @@ async def login(user_credentials: UserLogin, db: AsyncIOMotorDatabase = None):
     await user_repo.update_last_login(user.id)
     
     # Generate login response with token
-    login_response = AuthService.generate_login_response(user)
+    login_response = JWTHandler.generate_login_response(user)
     return LoginResponse(**login_response)
 
 @router.get("/me", response_model=UserResponse)
