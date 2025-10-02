@@ -139,8 +139,7 @@ async def get_users_by_role(
     role: UserRole,
     status: Optional[UserStatus] = Query(None),
     limit: int = Query(100, ge=1, le=1000),
-    current_user: User = Depends(get_current_user),
-    db: AsyncIOMotorDatabase = None
+    current_user: User = Depends(get_current_user)
 ):
     """Get users by role"""
     user_repo = UserRepository(_database)
