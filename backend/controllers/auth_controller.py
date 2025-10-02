@@ -1,52 +1,24 @@
 from fastapi import APIRouter, Depends, HTTPException, status
-from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
-from typing import List
 from datetime import datetime
+from motor.motor_asyncio import AsyncIOMotorDatabase
 
 from models.user import UserCreate, UserLogin, UserResponse, User, UserRole
 from models.auth import LoginResponse, ChangePassword
-from services.auth_service import AuthService
+from security.jwt_handler import JWTHandler
+from security.dependencies import get_current_user, require_roles, set_database
 from repositories.user_repository import UserRepository
-from motor.motor_asyncio import AsyncIOMotorDatabase
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
-security = HTTPBearer()
 
-# This will be set from server.py
+# Global database instance
 _database = None
 
-def set_database(db):
+def set_database(db: AsyncIOMotorDatabase):
     global _database
     _database = db
-
-# Dependency to get current user
-async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(security)) -> User:
-    """Get current authenticated user"""
-    token = credentials.credentials
-    token_data = AuthService.verify_token(token)
-    
-    user_repo = UserRepository(_database)
-    user = await user_repo.find_by_id(token_data.user_id)
-    
-    if user is None:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="User not found",
-            headers={"WWW-Authenticate": "Bearer"},
-        )
-    
-    return user
-
-# Dependency to check role permissions
-def require_roles(allowed_roles: List[UserRole]):
-    def role_checker(current_user: User = Depends(get_current_user)):
-        if current_user.role not in allowed_roles:
-            raise HTTPException(
-                status_code=status.HTTP_403_FORBIDDEN,
-                detail="Insufficient permissions"
-            )
-        return current_user
-    return role_checker
+    # Also set it in security dependencies
+    from security.dependencies import set_database as set_sec_db
+    set_sec_db(db)
 
 @router.post("/register", response_model=UserResponse, status_code=status.HTTP_201_CREATED)
 async def register(user_data: UserCreate, db: AsyncIOMotorDatabase = None):
