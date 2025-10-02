@@ -16,6 +16,13 @@ from models.notification import NotificationStatus
 
 router = APIRouter(prefix="/dashboard", tags=["Dashboard"])
 
+# Global database instance
+_database = None
+
+def set_database(db: AsyncIOMotorDatabase):
+    global _database
+    _database = db
+
 @router.get("/stats")
 async def get_dashboard_stats(
     current_user: User = Depends(get_current_user),
