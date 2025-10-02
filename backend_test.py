@@ -259,11 +259,12 @@ class BackendTester:
             return False
         
         headers = {"Authorization": f"Bearer {self.admin_token}"}
+        params = {"new_status": "active"}
         
         try:
             # Test updating status to active
             response = requests.put(f"{self.base_url}/users/{self.regular_user_id}/status", 
-                                  headers=headers, json="active", timeout=10)
+                                  headers=headers, params=params, timeout=10)
             if response.status_code == 200:
                 result = response.json()
                 if "status updated" in result.get("message", "").lower():
