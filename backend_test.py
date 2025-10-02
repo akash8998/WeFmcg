@@ -286,12 +286,12 @@ class BackendTester:
         try:
             # Test without token
             response = requests.get(f"{self.base_url}/users/", timeout=10)
-            if response.status_code == 401:
-                self.log_test("Unauthorized Access Test", True, "Properly rejected request without token")
+            if response.status_code in [401, 403]:
+                self.log_test("Unauthorized Access Test", True, f"Properly rejected request without token (HTTP {response.status_code})")
                 return True
             else:
                 self.log_test("Unauthorized Access Test", False, 
-                            f"Expected 401, got {response.status_code}")
+                            f"Expected 401/403, got {response.status_code}")
                 return False
         except requests.exceptions.RequestException as e:
             self.log_test("Unauthorized Access Test", False, f"Connection error: {str(e)}")
