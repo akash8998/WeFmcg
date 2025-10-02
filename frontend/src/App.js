@@ -4,10 +4,10 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 
 // Layout Components
-import Navbar from "./components/Layout/Navbar";
+import DashboardLayout from "./components/Layout/DashboardLayout";
 
 // Auth Components
-import LoginForm from "./components/Auth/LoginForm";
+import LoginFormRedesigned from "./components/Auth/LoginFormRedesigned";
 import RegisterForm from "./components/Auth/RegisterForm";
 import ProtectedRoute from "./components/Auth/ProtectedRoute";
 
